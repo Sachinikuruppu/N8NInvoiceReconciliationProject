@@ -1,0 +1,1436 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1H7yrNI6zEAiPcXX0H374HedBo-Lfq2fr",
+          "mode": "list",
+          "cachedResultName": "Invoices",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1H7yrNI6zEAiPcXX0H374HedBo-Lfq2fr"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        256
+      ],
+      "id": "62f06032-8ac8-4f8d-989f-25fe452cd88f",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "MHorNpOkEwcTe9Bb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        176,
+        -144
+      ],
+      "id": "3cf49b80-8377-48c2-8ee7-88ee033a8897",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "MHorNpOkEwcTe9Bb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.fileExtension }}",
+                    "rightValue": "pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f7dd996a-e8ea-468f-ba65-812b91c84c1e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dc41c1c9-15a5-4902-94ff-52324816bed8",
+                    "leftValue": "={{ $json.mimeType }}",
+                    "rightValue": "image/jpeg",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IMAGE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "133a0282-7107-4a9e-b35b-bab9c340f7d7",
+                    "leftValue": "={{ $json.mimeType }}",
+                    "rightValue": "image/png",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IMAGE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fa735367-9496-4154-98e9-7411b070ce0a",
+                    "leftValue": "={{ $json.fileExtension }}",
+                    "rightValue": "={{ ['doc', 'docx'].includes($json.fileExtension) }}\n",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WORD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "235fd087-3c04-464e-94f9-eb15f9bfc6e2",
+                    "leftValue": "={{ $json.fileExtension }}",
+                    "rightValue": "txt",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "TEXT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "943c3e23-7bb9-4085-abd7-8ebbd13fc1c9",
+                    "leftValue": "={{ $json.fileExtension }}",
+                    "rightValue": "xlsx",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "EXCEL"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        -208
+      ],
+      "id": "16030c07-86cd-4209-929f-6d6c6c71e3d9",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "headerRow": false
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        16
+      ],
+      "id": "5b198183-818f-413a-9773-e0e48dcea2bc",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.combinedString }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "Description ",
+              "description": "Extract ONLY the human-readable product names from the line_items array.  Use the \"description\" field value, NOT the \"product_code\" field. Return as a comma-separated list.",
+              "required": true
+            },
+            {
+              "name": "Supplier Name",
+              "description": "Company Name of Invoice",
+              "required": true
+            },
+            {
+              "name": "Invoice Date",
+              "type": "date",
+              "description": "Date invoice is generated",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are a precise data extraction algorithm. \nWhen extracting line item descriptions, always use the \"description\" \nfield from each line item object, never the \"product_code\" field. \nThe description contains human-readable product names like \n\"WATAWALA TEA 200G X 60\". The product_code contains codes like \n\"FG-DO-WT-BT-0007\" — never use these for the Description output field."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        1328,
+        -160
+      ],
+      "id": "dfceed12-abf1-4d09-b03e-afe8007b7ec0",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88",
+          "mode": "list",
+          "cachedResultName": "Extracteddatasheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "InvoiceDescription": "={{ $json.output['Description '] }}",
+            "Supplier name": "={{ $json.output['Supplier Name'] }}",
+            "Invoice Date": "={{ $json.output['Invoice Date'] }}"
+          },
+          "matchingColumns": [
+            "InvoiceDescription"
+          ],
+          "schema": [
+            {
+              "id": "Supplier name",
+              "displayName": "Supplier name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Invoice Date",
+              "displayName": "Invoice Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "InvoiceDescription",
+              "displayName": "InvoiceDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        -160
+      ],
+      "id": "a2c311ca-a3cd-4622-8871-a4e50c004b80",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PPLjmKAUXpGFj1e9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const invoiceDescription = $json[\"InvoiceDescription\"];\nconst supplierName = $json[\"Supplier name\"];\nconst invoiceDate = $json[\"Invoice Date\"];\n\n// Split the InvoiceDescription string using multiple delimiters: ; , or newlines\nconst descriptions = invoiceDescription.split(/[\\;,|\\n]/);\n\n// Create a new array to store the output\nconst result = descriptions.map(description => {\n    return {\n        json: {\n            \"Supplier name\": supplierName,\n            \"Invoice Date\": invoiceDate,\n            \"Description\": description.trim()\n        }\n    };\n});\n\nreturn result;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        -160
+      ],
+      "id": "2ee156f9-5372-4230-9f41-79e670a5eacf",
+      "name": "Split"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and filter safely\nreturn $input.all().map(item => {\n    // 1. If it's Excel data (has a 'row' property)\n    if (item.json.row && Array.isArray(item.json.row)) {\n        item.json.row = item.json.row.filter(value => \n            value !== null && \n            value !== '' && \n            !(Array.isArray(value) && value.length === 0)\n        );\n    } \n    \n    // 2. If it's PDF data (usually 'text' or 'content')\n    // We ensure we aren't passing nulls to the next node\n    if (!item.json.row && item.json.text === null) {\n        item.json.text = \"\"; \n    }\n\n    return item;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -160
+      ],
+      "id": "22c29346-239d-4a70-9327-675809c33969",
+      "name": "Removemissingvalues"
+    },
+    {
+      "parameters": {
+        "jsCode": "const buffer = [];\n\nfor (const item of $input.all()) {\n    \n    // CASE 1: Excel / Array-based data\n    const row = item.json.row;\n    if (Array.isArray(row)) {\n        for (let i = 0; i < row.length; i++) {\n            const value = row[i];\n            if (value !== null && value !== '') {\n                buffer.push(value);\n            }\n        }\n    } \n    \n    // CASE 2: PDF text-based (Extract from File)\n    else if (item.json.text) {\n        buffer.push(item.json.text);\n    }\n\n    // CASE 3: ExtractMonster output\n    else if (item.json.extracted_content) {\n        buffer.push(item.json.extracted_content);\n    }\n\n    // CASE 4: Already parsed JSON object (eZBiz / structured invoice)\n    else {\n        buffer.push(JSON.stringify(item.json));\n    }\n}\n\nreturn [\n    {\n        json: {\n            combinedString: buffer.join(' ')\n        }\n    }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1104,
+        -160
+      ],
+      "id": "8f0a47e2-9e76-4aad-b095-c06ae8873e73",
+      "name": "Combinetext"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88",
+          "mode": "list",
+          "cachedResultName": "Extracteddatasheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 460546446,
+          "mode": "list",
+          "cachedResultName": "splitted",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit#gid=460546446"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Supplier name": "={{ $json[\"Supplier name\"] }}",
+            "InvoiceDescription": "={{ $json.Description }}",
+            "Invoice Date": "={{ $json[\"Invoice Date\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Supplier name",
+              "displayName": "Supplier name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Invoice Date",
+              "displayName": "Invoice Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "InvoiceDescription",
+              "displayName": "InvoiceDescription",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2128,
+        -160
+      ],
+      "id": "0a8ca654-c041-4ee4-866e-dfdede45d339",
+      "name": "ExtractedData",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yUme1wMm1xmt5ZSj",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1408,
+        64
+      ],
+      "id": "81d51951-a0d9-4bb4-b579-a5202636f954",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "iMv6ZUVBSYnIu8nZ",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const getSimilarity = (s1, s2) => {\n    if (s1 === s2) return 1.0;\n    const len1 = s1.length, len2 = s2.length;\n    if (len1 === 0 || len2 === 0) return 0;\n    const costs = new Int32Array(len2 + 1);\n    for (let j = 0; j <= len2; j++) costs[j] = j;\n    for (let i = 1; i <= len1; i++) {\n        costs[0] = i;\n        let nw = i - 1;\n        for (let j = 1; j <= len2; j++) {\n            let cj = Math.min(1 + Math.min(costs[j], costs[j - 1]), s1[i - 1] === s2[j - 1] ? nw : nw + 1);\n            nw = costs[j];\n            costs[j] = cj;\n        }\n    }\n    return (Math.max(len1, len2) - costs[len2]) / Math.max(len1, len2);\n};\n\nconst getNumericTokens = (str) => {\n    return str.toLowerCase().match(/x\\s*\\d+|\\d+(\\.\\d+)?(g|kg|ml|l|g\\b)?/g) || [];\n};\n\nconst numericOverlapScore = (s1, s2) => {\n    const t1 = getNumericTokens(s1);\n    const t2 = getNumericTokens(s2);\n    if (t1.length === 0 && t2.length === 0) return 1.0;\n    if (t1.length === 0 || t2.length === 0) return 0.5;\n    const matches = t1.filter(t => t2.includes(t)).length;\n    return matches / Math.max(t1.length, t2.length);\n};\n\nconst erpItems = $(\"flattable_sqlmasterdata\").all();\nconst results = [];\n\nfor (const invoice of $input.all()) {\n    const invDesc = (invoice.json.InvoiceDescription || \"\").toString().trim();\n    const invLower = invDesc.toLowerCase();\n    const invWords = invLower.split(/[\\s_-]+/).filter(w => w.length >= 3);\n\n    let bestMatch = \"No Match Found in ERP\";\n    let bestMatchProductCode = \"\";\n    let bestMatchReferenceCode = \"\";\n    let highestScore = 0;\n\n    for (const erp of erpItems) {\n        const erpDesc = (erp.json.longdescription || \"\").toString().trim();\n        if (!erpDesc) continue;\n        const erpLower = erpDesc.toLowerCase();\n\n        if (invLower === erpLower) {\n            highestScore = 1.0;\n            bestMatch = erpDesc;\n            bestMatchProductCode = erp.json.productcode || \"\";\n            bestMatchReferenceCode = erp.json.referencecode || \"\";\n            break;\n        }\n\n        const quickCheck = invWords.some(word => erpLower.includes(word));\n        if (quickCheck || invWords.length === 0) {\n            const fuzzyScore = getSimilarity(invLower, erpLower);\n            const numScore = numericOverlapScore(invDesc, erpDesc);\n            const combinedScore = numScore === 0\n                ? fuzzyScore * 0.1\n                : (fuzzyScore * 0.35) + (numScore * 0.65);\n\n            if (combinedScore > highestScore) {\n                highestScore = combinedScore;\n                bestMatch = erpDesc;\n                bestMatchProductCode = erp.json.productcode || \"\";\n                bestMatchReferenceCode = erp.json.referencecode || \"\";\n            }\n        }\n    }\n\n    const status = highestScore >= 0.75 ? \"Matched\" : \"Mismatch\";\n    results.push({\n        json: {\n            InvoiceDescription_from_Invoice: invDesc,\n            InvoiceDescription_from_ERP: bestMatch,\n            ProductCode: bestMatchProductCode,\n            ReferenceCode: bestMatchReferenceCode,\n            ConfidenceScore: (highestScore * 100).toFixed(2) + \"%\",\n            Status: status\n        }\n    });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2576,
+        -32
+      ],
+      "id": "f8c60570-3112-4b4a-b23b-e2ba03034c4a",
+      "name": "CompareDatasets"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2352,
+        -32
+      ],
+      "id": "7d9fe080-0154-4946-968f-0bb6b9445940",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Access all items from CompareDatasets\nconst items = $input.all();\n\n// Initialize bins\nlet bins = {\n  \"70-80%\": 0,\n  \"80-90%\": 0,\n  \"90-100%\": 0\n};\n\n// Initialize counters\nlet matchedCount = 0;\nlet unmatchedCount = 0;\nconst totalInvoices = items.length;\n\n// For average similarity\nlet totalConfidenceScore = 0;\nlet validConfidenceCount = 0;\n\n// Loop through items\nitems.forEach(item => {\n  const confidenceScore = parseFloat(item.json.ConfidenceScore);\n  const status = item.json.Status;\n\n  // Count matched / unmatched\n  if (status === \"Matched\") {\n    matchedCount++;\n  } else if (status === \"Mismatch\" || status === \"Unmatched\") {\n    unmatchedCount++;\n  }\n\n  // Count valid confidence scores for average\n  if (!isNaN(confidenceScore)) {\n    totalConfidenceScore += confidenceScore;\n    validConfidenceCount++;\n\n    // Put into bins\n    if (confidenceScore >= 70 && confidenceScore < 80) {\n      bins[\"70-80%\"]++;\n    } else if (confidenceScore >= 80 && confidenceScore < 90) {\n      bins[\"80-90%\"]++;\n    } else if (confidenceScore >= 90 && confidenceScore <= 100) {\n      bins[\"90-100%\"]++;\n    }\n  }\n});\n\n// Calculate average similarity\nconst avgSimilarity = validConfidenceCount > 0\n  ? +(totalConfidenceScore / validConfidenceCount).toFixed(2)\n  : 0;\n\n// Prepare pie chart data\nconst pieChartData = {\n  type: \"pie\",\n  data: {\n    labels: [\"Matched\", \"Unmatched\"],\n    datasets: [\n      {\n        data: [matchedCount, unmatchedCount],\n        backgroundColor: [\"#36A2EB\", \"#FF6384\"],\n        hoverBackgroundColor: [\"#36A2EB\", \"#FF6384\"]\n      }\n    ]\n  }\n};\n\n// Prepare bar chart data\nconst barChartData = {\n  type: \"bar\",\n  data: {\n    labels: [\"70-80%\", \"80-90%\", \"90-100%\"],\n    datasets: [\n      {\n        label: \"Invoice Count by Confidence Score\",\n        data: [bins[\"70-80%\"], bins[\"80-90%\"], bins[\"90-100%\"]],\n        backgroundColor: \"rgba(75, 192, 192, 0.2)\",\n        borderColor: \"rgba(75, 192, 192, 1)\",\n        borderWidth: 1\n      }\n    ]\n  }\n};\n\n// Text to display UNDER each chart in dashboard HTML\nconst pieChartFooterText = `Total invoices analysed: ${totalInvoices}`;\nconst barChartFooterText = `Total invoices analysed: ${totalInvoices}`;\n\n// Return everything needed later\nreturn [\n  {\n    json: {\n      totalInvoices,\n      matchedCount,\n      unmatchedCount,\n      avgSimilarity,\n      bins70to80: bins[\"70-80%\"],\n      bins80to90: bins[\"80-90%\"],\n      bins90to100: bins[\"90-100%\"],\n      pieChartData,\n      barChartData,\n      pieChartFooterText: `Total invoices analysed: ${totalInvoices}`,\n      barChartFooterText: `Total invoices analysed: ${totalInvoices}`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2832,
+        624
+      ],
+      "id": "963bf8b2-6d93-4a8f-832e-36ab0b9d19ae",
+      "name": "PrepareGraphs"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3616,
+        736
+      ],
+      "id": "bee7b2dd-0cc9-48d4-addc-364ab92c39dc",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "chartType": "pie",
+        "labelsUi": {
+          "labelsValues": [
+            {
+              "label": "={{ $json[\"pieChartData\"].data.labels }}"
+            }
+          ]
+        },
+        "data": "={{ $json[\"pieChartData\"].data.datasets[0].data }}",
+        "chartOptions": {},
+        "datasetOptions": {}
+      },
+      "type": "n8n-nodes-base.quickChart",
+      "typeVersion": 1,
+      "position": [
+        3040,
+        624
+      ],
+      "id": "83361697-923b-466c-a953-569c2051ed1f",
+      "name": "Piechart"
+    },
+    {
+      "parameters": {
+        "labelsUi": {
+          "labelsValues": [
+            {
+              "label": "={{ $json[\"barChartData\"].data.labels }}"
+            }
+          ]
+        },
+        "data": "={{ $json[\"barChartData\"].data.datasets[0].data }}",
+        "chartOptions": {},
+        "datasetOptions": {}
+      },
+      "type": "n8n-nodes-base.quickChart",
+      "typeVersion": 1,
+      "position": [
+        3040,
+        800
+      ],
+      "id": "fdd522d5-3b5c-4412-9c51-71828f96fb61",
+      "name": "Barchart"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4f26315f-8012-40b6-841d-044747d46172",
+              "name": "matchChartUrl",
+              "value": "={{ 'https://quickchart.io/chart?c=' + JSON.stringify($json.chart.data).urlEncode() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3328,
+        624
+      ],
+      "id": "d26b064f-2334-4d3a-98f4-ff835481c63e",
+      "name": "GeneratePieChartURL"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b11c0c5-646e-41d8-ba3b-67cac1566fdf",
+              "name": "confidenceChartUrl",
+              "value": "=={{ 'https://quickchart.io/chart?c=' + JSON.stringify($json.chart.data).urlEncode() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3312,
+        848
+      ],
+      "id": "1531a499-8ef1-47ff-8f24-aa05d5c6333d",
+      "name": "GenerateBarChartURL"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45543281-088b-460e-8692-7dbd597569d4",
+              "name": "dashboard.title",
+              "value": "Invoice Reconciliation Dashboard",
+              "type": "string"
+            },
+            {
+              "id": "01c807e2-b54f-4464-b8f7-7f13eee522e9",
+              "name": "dashboard.totalInvoices",
+              "value": "={{ $('PrepareGraphs').item.json.totalInvoices }}",
+              "type": "number"
+            },
+            {
+              "id": "a93f6c14-d1e7-4954-9885-fe06040f8bb7",
+              "name": "dashboard.matchedCount",
+              "value": "={{ $('PrepareGraphs').item.json.matchedCount }}",
+              "type": "number"
+            },
+            {
+              "id": "6ce856c9-ef64-4e35-80eb-13d139ea3a7f",
+              "name": "dashboard.unmatchedCount",
+              "value": "={{ $('PrepareGraphs').item.json.unmatchedCount }}",
+              "type": "number"
+            },
+            {
+              "id": "b0ac5f4e-732a-4418-a1cd-f22c3bd3c823",
+              "name": "dashboard.avgSimilarity",
+              "value": "={{ $('PrepareGraphs').item.json.avgSimilarity }}",
+              "type": "number"
+            },
+            {
+              "id": "cc9fd7a0-752f-44fa-a692-d7a4281dd401",
+              "name": "dashboard.bins70to80",
+              "value": "={{ $('PrepareGraphs').item.json.bins70to80 }}",
+              "type": "number"
+            },
+            {
+              "id": "aef3aac0-6676-4aa5-ac63-d02e9a23352a",
+              "name": "dashboard.bins80to90",
+              "value": "={{ $('PrepareGraphs').item.json.bins80to90 }}",
+              "type": "number"
+            },
+            {
+              "id": "317b2719-203f-4ead-86ae-7efff5a5573d",
+              "name": "dashboard.bins90to100",
+              "value": "={{ $('PrepareGraphs').item.json.bins90to100 }}",
+              "type": "number"
+            },
+            {
+              "id": "bba8ca8f-0368-46a4-ba77-f443b1869ee3",
+              "name": "pieChartData",
+              "value": "={{ $('PrepareGraphs').item.json.pieChartData }}",
+              "type": "object"
+            },
+            {
+              "id": "df27e8a8-bc49-42cd-95a8-6240840d9b6d",
+              "name": "barChartData",
+              "value": "={{ $('PrepareGraphs').item.json.barChartData }}",
+              "type": "object"
+            },
+            {
+              "id": "e1bd41cc-f202-4c54-bc93-ec1060b2fbad",
+              "name": "dashboard.pieChartFooterText",
+              "value": "={{ $('PrepareGraphs').item.json.pieChartFooterText }}",
+              "type": "string"
+            },
+            {
+              "id": "e5154971-c63e-447a-aa45-b8afc9b78024",
+              "name": "dashboard.barChartFooterText",
+              "value": "={{ $('PrepareGraphs').item.json.barChartFooterText }}",
+              "type": "string"
+            },
+            {
+              "id": "1f2a9729-0729-4046-a14b-0de5ba091ecb",
+              "name": "dashboard.matchChartUrl",
+              "value": "={{ $json.matchChartUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "cf9d8b15-6e42-4c48-9df5-25492e68ae72",
+              "name": "dashboard.confidenceChartUrl",
+              "value": "={{ $json.confidenceChartUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3920,
+        752
+      ],
+      "id": "4c7d4657-34ef-4e89-b56a-7604123233f0",
+      "name": "setdashboarddata"
+    },
+    {
+      "parameters": {
+        "jsCode": "const {\n  matchChartUrl,\n  confidenceChartUrl,\n  matchedCount,\n  unmatchedCount,\n  bins70to80,\n  bins80to90,\n  bins90to100,\n  totalInvoices,\n  pieChartFooterText,\n  barChartFooterText\n} = $input.first().json.dashboard;\n\nreturn [\n  {\n    json: {\n      html: `\n<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Invoice Reconciliation Dashboard</title>\n  <style>\n    body { font-family: Arial, sans-serif; background: #f6f8fb; margin: 0; padding: 24px; color: #1f2937; }\n    .wrap { max-width: 1200px; margin: 0 auto; }\n    h1 { margin-bottom: 20px; font-size: 28px; }\n    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }\n    .card { background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }\n    .label { font-size: 13px; color: #6b7280; margin-bottom: 8px; }\n    .value { font-size: 28px; font-weight: 700; }\n    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }\n    .chart-box { background: white; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }\n    .chart-box h2 { margin-top: 0; font-size: 18px; margin-bottom: 16px; }\n    img { width: 100%; height: auto; border-radius: 10px; display: block; }\n    .chart-footer {\n      margin-top: 10px;\n      font-size: 14px;\n      color: #6b7280;\n      text-align: center;\n      font-weight: 600;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"wrap\">\n    <h1>Invoice Reconciliation Dashboard</h1>\n\n    <div class=\"cards\">\n      <!-- KPI card for Total Invoices -->\n      <div class=\"card\">\n        <div class=\"label\">Total Invoices Analysed</div>\n        <div class=\"value\">${totalInvoices}</div>\n      </div>\n      <!-- KPI card for Matched -->\n      <div class=\"card\">\n        <div class=\"label\">Matched</div>\n        <div class=\"value\">${matchedCount}</div>\n      </div>\n      <!-- KPI card for Unmatched -->\n      <div class=\"card\">\n        <div class=\"label\">Unmatched</div>\n        <div class=\"value\">${unmatchedCount}</div>\n      </div>\n      <!-- KPI card for Confidence Score Ranges -->\n      <div class=\"card\">\n        <div class=\"label\">70-80% Confidence</div>\n        <div class=\"value\">${bins70to80}</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"label\">80-90% Confidence</div>\n        <div class=\"value\">${bins80to90}</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"label\">90-100% Confidence</div>\n        <div class=\"value\">${bins90to100}</div>\n      </div>\n    </div>\n\n    <div class=\"charts\">\n      <div class=\"chart-box\">\n        <h2>Invoice Match vs Mismatch</h2>\n        <img src=\"${matchChartUrl}\" alt=\"Invoice match chart\">\n        <div class=\"chart-footer\">${pieChartFooterText}</div>\n      </div>\n\n      <div class=\"chart-box\">\n        <h2>Confidence Score Distribution</h2>\n        <img src=\"${confidenceChartUrl}\" alt=\"Confidence score chart\">\n        <div class=\"chart-footer\">${barChartFooterText}</div>\n      </div>\n    </div>\n  </div>\n</body>\n</html>`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4208,
+        800
+      ],
+      "id": "684311c4-1b6b-4682-ac1d-dd5bde344b24",
+      "name": "DBHTML"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $('CompareDatasets').all();\n\nconst matched = rows.filter(r => r.json.Status === 'Matched').length;\nconst unmatched = rows.filter(r => r.json.Status === 'Mismatch').length;\nconst total = rows.length;\n\n// Count unique invoices vs total line items\nconst uniqueInvoices = new Set(\n  rows.map(r => r.json.InvoiceDescription_from_Invoice?.split('_').slice(-1)[0])\n).size;\n\n// Define updated bucket ranges\nconst bucketRanges = [\n  '0-25%', '25-50%', '50-75%', '75-100%'\n];\n\n// Initialize distribution\nconst dist = {};\nbucketRanges.forEach(b => dist[b] = 0);\n\n// Helper to assign bucket based on new ranges\nfunction getBucket(score) {\n  if (score >= 75) return '75-100%';\n  if (score >= 50) return '50-75%';\n  if (score >= 25) return '25-50%';\n  return '0-25%';\n}\n\n// Populate distribution\nrows.forEach(r => {\n  const score = parseFloat(r.json.ConfidenceScore.replace('%', ''));\n  const bucket = getBucket(score);\n  dist[bucket]++;\n});\n\nreturn [{\n  json: {\n    summary: {\n      total,\n      totalLineItems: total,\n      uniqueInvoices,\n      matched,\n      unmatched,\n      matchRate: total ? ((matched / total) * 100).toFixed(1) : 0\n    },\n    distribution: bucketRanges.map(range => ({\n      range,\n      count: dist[range]\n    })),\n    rows: rows.map(r => ({\n      invoiceDesc: r.json.InvoiceDescription_from_Invoice,\n      erpDesc: r.json.InvoiceDescription_from_ERP,\n      score: parseFloat(r.json.ConfidenceScore.replace('%', '')),\n      status: r.json.Status\n    })),\n    lastUpdated: new Date().toISOString()\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        -112
+      ],
+      "id": "10e3ec8a-fc13-40a0-8e7f-4e123f3361d7",
+      "name": "setdashboarddata2"
+    },
+    {
+      "parameters": {
+        "content": "Quickchart Nodes for Reporting",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2480,
+        656
+      ],
+      "typeVersion": 1,
+      "id": "729b8baa-172c-4e15-a24d-53af3657952d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88",
+          "mode": "list",
+          "cachedResultName": "Extracteddatasheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 89219236,
+          "mode": "list",
+          "cachedResultName": "Comparedata",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit#gid=89219236"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "InvoiceDescription_from_Invoice": "={{ $json.InvoiceDescription_from_Invoice }}",
+            "InvoiceDescription_from_ERP": "={{ $json.InvoiceDescription_from_ERP }}",
+            "ConfidenceScore": "={{ $json.ConfidenceScore }}",
+            "Status": "={{ $json.Status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "InvoiceDescription_from_Invoice",
+              "displayName": "InvoiceDescription_from_Invoice",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "InvoiceDescription_from_ERP",
+              "displayName": "InvoiceDescription_from_ERP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ConfidenceScore",
+              "displayName": "ConfidenceScore",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2784,
+        176
+      ],
+      "id": "9d1c4c24-2a02-427b-b567-f642cc0338f2",
+      "name": "ComparisonReport",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Feg0BTjBTttLsMla",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Invoice Reception and download for analysis \n",
+        "height": 992,
+        "width": 688,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -352,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "c7a97395-878d-49ba-ad3e-f817f5b11f40",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Detect file type and extract file data using extraction agents\n",
+        "height": 992,
+        "width": 512,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "0b41fbbd-5616-409d-91cf-24ba3a5ff26b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Text cleaning\n",
+        "height": 992,
+        "width": 416,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "59248a3a-4a60-43e4-9adf-2b7dbc9defa1",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Key value extraction agent- extract specific details eg: description, date, supplier name\nFeature engineering to covert raw textual data into structured data that can be compared with Master data",
+        "height": 992,
+        "width": 768,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1264,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "cadf8f34-b54a-4cfe-a46c-5664de5f5465",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Compare extracted features with master data to give similarity score\nuses fuzzy matching technique to compare datasets and levenshtein/other similarity scoring methods to get similarity score",
+        "height": 992,
+        "width": 672,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2032,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "190d95cd-e209-4c74-8205-9e43c172bfd8",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Report generation and visualization\n**Dashboard is updated real time in anoth workflow",
+        "height": 992,
+        "width": 848,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2704,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "26adf86e-86e1-4bb6-89ac-cbef0654ca42",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88",
+          "mode": "list",
+          "cachedResultName": "Extracteddatasheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 883265362,
+          "mode": "list",
+          "cachedResultName": "dashboard_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit#gid=883265362"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ new Date().toISOString() }}",
+            "payload": "={{ JSON.stringify($json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3296,
+        -112
+      ],
+      "id": "47e4f31b-ea61-434e-bbc3-9ec3d76874a4",
+      "name": "dashboardreadydata",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Feg0BTjBTttLsMla",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.first().json.results[0].response.result;\nconst cols = results.cols.map(c => c.name);\nconst rows = results.rows;\n\nreturn rows.map(row => {\n  const obj = {};\n  cols.forEach((col, i) => {\n    obj[col] = row[i].value ?? row[i];\n  });\n  return { json: obj };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        272
+      ],
+      "id": "03f349ce-3791-4dd4-a27e-ab1a8eccade0",
+      "name": "flattable_sqlmasterdata"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://invoicereconciliation-cazz2025.aws-ap-south-1.turso.io/v2/pipeline",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"requests\": [\n    {\n      \"type\": \"execute\",\n      \"stmt\": {\n        \"sql\": \"SELECT * FROM sfa_master_data_report\"\n      }\n    },\n    {\n      \"type\": \"close\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1392,
+        272
+      ],
+      "id": "6bc33649-38ba-495c-a221-45766609d1ee",
+      "name": "HTTP Request to Turso SQL Console",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "NM6L8tFaah8T05Uc",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-extract-monster.extractMonster",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -336
+      ],
+      "id": "333501a5-09ba-4163-8eb9-24015b64416a",
+      "name": "Extract PDF",
+      "credentials": {
+        "extractMonsterApi": {
+          "id": "obz8Vlm8Oi0tIkv0",
+          "name": "Extract Monster account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "extractImage",
+        "options": {}
+      },
+      "type": "n8n-nodes-extract-monster.extractMonster",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -192
+      ],
+      "id": "717162cf-a2c8-42f5-a747-6d1b3df26c85",
+      "name": "Extract Image",
+      "credentials": {
+        "extractMonsterApi": {
+          "id": "obz8Vlm8Oi0tIkv0",
+          "name": "Extract Monster account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request to Turso SQL Console",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Removemissingvalues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Split",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Removemissingvalues": {
+      "main": [
+        [
+          {
+            "node": "Combinetext",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combinetext": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split": {
+      "main": [
+        [
+          {
+            "node": "ExtractedData",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ExtractedData": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CompareDatasets": {
+      "main": [
+        [
+          {
+            "node": "setdashboarddata2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "ComparisonReport",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "CompareDatasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PrepareGraphs": {
+      "main": [
+        [
+          {
+            "node": "Piechart",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Barchart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "setdashboarddata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Piechart": {
+      "main": [
+        [
+          {
+            "node": "GeneratePieChartURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Barchart": {
+      "main": [
+        [
+          {
+            "node": "GenerateBarChartURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GeneratePieChartURL": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GenerateBarChartURL": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "setdashboarddata": {
+      "main": [
+        [
+          {
+            "node": "DBHTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setdashboarddata2": {
+      "main": [
+        [
+          {
+            "node": "dashboardreadydata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "flattable_sqlmasterdata": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request to Turso SQL Console": {
+      "main": [
+        [
+          {
+            "node": "flattable_sqlmasterdata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF": {
+      "main": [
+        [
+          {
+            "node": "Removemissingvalues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Image": {
+      "main": [
+        [
+          {
+            "node": "Removemissingvalues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2e5546d8-bbb0-457b-9246-dae61aad9069",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fb9ca0dc1dc92130fc2f9c0d9d1ef289948e4c317f5def6abfe0cf5829ca99d1"
+  },
+  "id": "cLAzpUYcGB69REk8GMFrh",
+  "tags": []
+}

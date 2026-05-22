@@ -1,0 +1,141 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "73d8eff4-ee8b-46ac-986a-843d01ec7028",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f12de2e-ae2e-405a-ac13-70830a282b33",
+      "name": "Webhook",
+      "webhookId": "73d8eff4-ee8b-46ac-986a-843d01ec7028"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88",
+          "mode": "list",
+          "cachedResultName": "Extracteddatasheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 883265362,
+          "mode": "list",
+          "cachedResultName": "dashboard_data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OTzauJMG15RdlOeIDKzHNSR_htkqwPTcpskcONRLo88/edit#gid=883265362"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "817bae20-7701-45fd-aa53-db2c0a822788",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yUme1wMm1xmt5ZSj",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allRows = $input.all();\nconst lastRow = allRows[allRows.length - 1];\n\n// Payload is a string - need to parse it\nconst raw = String(lastRow.json.payload);\nconst data = JSON.parse(raw);\n\nreturn [{ json: data }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f0d3c497-6a3b-4074-867e-bbda1831f34c",
+      "name": "Picklatestoutput"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "7ca92086-3deb-4896-b708-c2b7d3cce177",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Picklatestoutput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Picklatestoutput": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "873fabd6-f3bd-4d83-ab11-d4b7527ea380",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fb9ca0dc1dc92130fc2f9c0d9d1ef289948e4c317f5def6abfe0cf5829ca99d1"
+  },
+  "id": "WAP0jnRJMPzeo4vP",
+  "tags": []
+}
